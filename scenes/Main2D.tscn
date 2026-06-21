@@ -1,0 +1,203 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/GameManager2D.gd" id="game_manager_script"]
+[ext_resource type="Script" path="res://scripts/HUD2D.gd" id="hud_script"]
+[ext_resource type="Script" path="res://scripts/Intro2D.gd" id="intro_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.1, 0.08, 0.05, 0.78)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.6, 0.2, 1)
+
+[node name="Main2D" type="Node2D"]
+
+[node name="GroundLayer" type="Node2D" parent="."]
+
+[node name="ZonesLayer" type="Node2D" parent="."]
+
+[node name="RoutesLayer" type="Node2D" parent="."]
+
+[node name="CarsLayer" type="Node2D" parent="."]
+
+[node name="GameManager" type="Node2D" parent="."]
+script = ExtResource("game_manager_script")
+
+[node name="SpawnTimer" type="Timer" parent="GameManager"]
+one_shot = true
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("hud_script")
+game_manager_path = NodePath("../GameManager")
+
+[node name="StatsPanel" type="PanelContainer" parent="HUD"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 340.0
+offset_bottom = 200.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/StatsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/StatsPanel/MarginContainer"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="HUD/StatsPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.95, 0.85, 0.4, 1)
+text = "Valet Parking - Estadisticas"
+
+[node name="StatsLabel" type="Label" parent="HUD/StatsPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "En fila (llegada): 0"
+
+[node name="LogPanel" type="PanelContainer" parent="HUD"]
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -190.0
+offset_right = 540.0
+offset_bottom = -16.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/LogPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="LogLabel" type="Label" parent="HUD/LogPanel/MarginContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.85, 0.9, 0.85, 1)
+autowrap_mode = 2
+vertical_alignment = 2
+text = ""
+
+[node name="DispatchPanel" type="PanelContainer" parent="HUD"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -300.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 130.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/DispatchPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/DispatchPanel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="HUD/DispatchPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.95, 0.85, 0.4, 1)
+text = "Despacho de autos"
+
+[node name="DispatchLabel" type="Label" parent="HUD/DispatchPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Esperando despacho: 0"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/DispatchPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SalidaButton" type="Button" parent="HUD/DispatchPanel/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Salida"
+
+[node name="PaseoButton" type="Button" parent="HUD/DispatchPanel/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Paseo"
+
+[node name="Intro" type="CanvasLayer" parent="."]
+script = ExtResource("intro_script")
+game_manager_path = NodePath("../GameManager")
+
+[node name="Dim" type="ColorRect" parent="Intro"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.04, 0.03, 0.7)
+
+[node name="Panel" type="PanelContainer" parent="Intro"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -210.0
+offset_right = 280.0
+offset_bottom = 210.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="MarginContainer" type="MarginContainer" parent="Intro/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Intro/Panel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="Intro/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.95, 0.8, 0.3, 1)
+horizontal_alignment = 1
+text = "Valet Parking Simulator"
+
+[node name="ObjectiveLabel" type="Label" parent="Intro/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+autowrap_mode = 2
+text = "Mapa real de la operacion: los autos llegan solos al lobby. Haz clic en las zonas azules para avanzar el flujo de cada auto, y usa el panel de despacho para decidir si cada auto sale o sale de paseo."
+
+[node name="ControlsLabel" type="Label" parent="Intro/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
+horizontal_alignment = 1
+autowrap_mode = 2
+text = "Clic en 'Registro de llave' (lobby): envia el siguiente auto en fila al estacionamiento remoto.
+Clic en 'Cabina operadora': registra la llave que ya llego y marca el auto como 'en estancia'.
+Cuando el auto es solicitado, usa los botones 'Salida' o 'Paseo' (panel derecho) para despacharlo.
+Salida: el auto se va. Paseo: va a la zona buffer y regresa solo al estacionamiento."
+
+[node name="StartButton" type="Button" parent="Intro/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+theme_override_font_sizes/font_size = 18
+text = "Comenzar"
